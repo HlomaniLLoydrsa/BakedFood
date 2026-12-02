@@ -159,7 +159,7 @@ function ProductsSection({ store, isLoading }: {
   const storeOpen = store?.computedStatus === 'OPEN';
 
   return (
-    <section id="products" className="bg-white py-10 pl-2 pr-4">
+    <section id="products" className="bg-white py-10 px-4">
       <div className="max-w-lg mx-auto">
 
         {/* Section header */}
@@ -226,7 +226,7 @@ function ProductsSection({ store, isLoading }: {
                   onClick={() => storeOpen && store?.slug && !dp.isSoldOut && (window.location.href = `/drop/${store.slug}`)}
                 >
                   {/* Image */}
-                  <div className="aspect-[3/4] bg-stone-50 overflow-hidden relative">
+                  <div className="aspect-square bg-stone-50 overflow-hidden relative">
                     {dp.product.imageUrl ? (
                       <img src={dp.product.imageUrl} alt={dp.product.name}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -250,7 +250,10 @@ function ProductsSection({ store, isLoading }: {
 
                   {/* Info */}
                   <div className="p-3">
-                    <p className="text-xs font-bold text-stone-900 leading-snug mb-1 truncate">{dp.product.name}</p>
+                    <p className="text-xs font-bold text-stone-900 leading-snug mb-0.5 truncate">{dp.product.name}</p>
+                    {dp.product.category && (
+                      <p className="text-[10px] text-stone-400 mb-1">{dp.product.category.name}</p>
+                    )}
                     <p className="text-sm font-extrabold text-black">
                       {formatCurrency(dp.price)}
                       <span className="text-[10px] font-normal text-stone-400"> /{dp.product.sellingUnit}</span>
