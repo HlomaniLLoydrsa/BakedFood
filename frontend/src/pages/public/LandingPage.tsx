@@ -254,9 +254,6 @@ function ProductsSection({ store, isLoading }: {
                     {dp.product.description && (
                       <p className="text-[10px] text-stone-500 leading-relaxed mb-1 line-clamp-2">{dp.product.description}</p>
                     )}
-                    {dp.product.category && (
-                      <p className="text-[10px] text-stone-400 mb-1">{dp.product.category.name}</p>
-                    )}
                     <p className="text-sm font-extrabold text-black">
                       {formatCurrency(dp.price)}
                       <span className="text-[10px] font-normal text-stone-400"> /{dp.product.sellingUnit}</span>
