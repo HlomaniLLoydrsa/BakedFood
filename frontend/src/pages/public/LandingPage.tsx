@@ -159,7 +159,7 @@ function ProductsSection({ store, isLoading }: {
   const storeOpen = store?.computedStatus === 'OPEN';
 
   return (
-    <section id="products" className="bg-white py-10 px-4">
+    <section id="products" className="bg-white py-10 pl-2 pr-4">
       <div className="max-w-lg mx-auto">
 
         {/* Section header */}
