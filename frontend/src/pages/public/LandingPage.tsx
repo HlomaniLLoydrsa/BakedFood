@@ -215,45 +215,51 @@ function ProductsSection({ store, isLoading }: {
         {/* Product grid */}
         {!isLoading && availableProducts.length > 0 && (
           <>
-            <div className="grid grid-cols-2 gap-3 mb-4">
+            <div className="flex flex-col gap-4 mb-4">
               {availableProducts.map((dp) => (
                 <div key={dp.productId}
-                  className={`rounded-2xl overflow-hidden border bg-white transition-all ${
+                  className={`rounded-3xl overflow-hidden relative transition-all ${
                     storeOpen && !dp.isSoldOut
-                      ? 'border-stone-100 hover:border-green-300 hover:shadow-card cursor-pointer'
-                      : 'border-stone-100 opacity-80'
+                      ? 'cursor-pointer hover:scale-[1.01] hover:shadow-xl'
+                      : 'opacity-80'
                   }`}
+                  style={{ height: '280px' }}
                   onClick={() => storeOpen && store?.slug && !dp.isSoldOut && (window.location.href = `/drop/${store.slug}`)}
                 >
-                  {/* Image */}
-                  <div className="aspect-square bg-stone-50 overflow-hidden relative">
-                    {dp.product.imageUrl ? (
-                      <img src={dp.product.imageUrl} alt={dp.product.name}
-                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                        loading="lazy" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Package size={28} className="text-stone-300" />
-                      </div>
-                    )}
-                    {dp.isSoldOut && (
-                      <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold bg-black/60 px-3 py-1 rounded-full">Sold out</span>
-                      </div>
-                    )}
-                    {storeOpen && !dp.isSoldOut && (
-                      <div className="absolute top-2 right-2 w-5 h-5 bg-green-500 rounded-full flex items-center justify-center">
-                        <ArrowRight size={10} className="text-white" />
-                      </div>
-                    )}
-                  </div>
+                  {/* Full-bleed image */}
+                  {dp.product.imageUrl ? (
+                    <img src={dp.product.imageUrl} alt={dp.product.name}
+                      className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      loading="lazy" />
+                  ) : (
+                    <div className="w-full h-full bg-stone-100 flex items-center justify-center">
+                      <Package size={48} className="text-stone-300" />
+                    </div>
+                  )}
 
-                  {/* Info */}
-                  <div className="p-3">
-                    <p className="text-xs font-bold text-stone-900 leading-snug mb-1 truncate">{dp.product.name}</p>
-                    <p className="text-sm font-extrabold text-black">
+                  {/* Dark gradient overlay at bottom */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+
+                  {/* Sold out overlay */}
+                  {dp.isSoldOut && (
+                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                      <span className="text-white text-sm font-bold bg-black/60 px-4 py-2 rounded-full">Sold out</span>
+                    </div>
+                  )}
+
+                  {/* Order arrow top right */}
+                  {storeOpen && !dp.isSoldOut && (
+                    <div className="absolute top-3 right-3 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
+                      <ArrowRight size={14} className="text-white" />
+                    </div>
+                  )}
+
+                  {/* Title + price pinned to bottom */}
+                  <div className="absolute bottom-0 left-0 right-0 px-4 py-4">
+                    <p className="text-white font-extrabold text-lg leading-snug mb-1">{dp.product.name}</p>
+                    <p className="text-green-400 font-extrabold text-base">
                       {formatCurrency(dp.price)}
-                      <span className="text-[10px] font-normal text-stone-400"> /{dp.product.sellingUnit}</span>
+                      <span className="text-xs font-normal text-white/60 ml-1">/{dp.product.sellingUnit}</span>
                     </p>
                   </div>
                 </div>
