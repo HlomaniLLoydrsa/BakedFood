@@ -250,10 +250,7 @@ function ProductsSection({ store, isLoading }: {
 
                   {/* Info */}
                   <div className="p-3">
-                    <p className="text-xs font-bold text-stone-900 leading-snug mb-0.5 truncate">{dp.product.name}</p>
-                    {dp.product.description && (
-                      <p className="text-[10px] text-stone-500 leading-relaxed mb-1 line-clamp-2">{dp.product.description}</p>
-                    )}
+                    <p className="text-xs font-bold text-stone-900 leading-snug mb-1 truncate">{dp.product.name}</p>
                     <p className="text-sm font-extrabold text-black">
                       {formatCurrency(dp.price)}
                       <span className="text-[10px] font-normal text-stone-400"> /{dp.product.sellingUnit}</span>
