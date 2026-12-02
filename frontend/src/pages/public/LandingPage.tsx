@@ -251,6 +251,9 @@ function ProductsSection({ store, isLoading }: {
                   {/* Info */}
                   <div className="p-3">
                     <p className="text-xs font-bold text-stone-900 leading-snug mb-0.5 truncate">{dp.product.name}</p>
+                    {dp.product.description && (
+                      <p className="text-[10px] text-stone-500 leading-relaxed mb-1 line-clamp-2">{dp.product.description}</p>
+                    )}
                     {dp.product.category && (
                       <p className="text-[10px] text-stone-400 mb-1">{dp.product.category.name}</p>
                     )}
